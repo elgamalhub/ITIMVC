@@ -1,0 +1,53 @@
+﻿@using ITIMVC.ViewModels
+
+@{
+    ViewBag.Title = "Department Index";
+}
+@model List<DepartmentWithStudentAndInstructorVM>;
+<h1>Department Index</h1>
+<a class="btn btn-primary mb-3" asp-controller="Department" asp-action="Add">Add Department</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Manager</th>
+            <th>Student Count</th>
+            <th>Instructor Count</th>
+            <th>Students</th>
+            <th>Instructors</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var department in Model)
+        {
+            <tr>
+                <td>@department.Name</td>
+                <td>@department.Manger</td>
+                <td>@department.StudentCount</td>
+                <td>@department.InstructorCount</td>
+                <td>
+                    <ul>
+                        @foreach (var student in department.Students?? [])
+                        {
+                            <li>@student.Name</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <ul>
+                        @foreach (var instructor in department.Instructors?? [])
+                        {
+                            <li>@instructor.Name</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <a class="btn btn-outline-warning" asp-action="Edit" asp-route-id="@department.Id">Edit</a>
+                    <a class="btn btn-outline-danger" asp-action="ConfirmDelete" asp-route-id="@department.Id">Delete</a>
+                    <a class="btn btn-outline-info" asp-action="GetOne" asp-route-id="@department.Id">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

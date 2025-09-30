@@ -1,0 +1,13 @@
+﻿@model ITIMVC.Models.Department
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label asp-for="Manger"></label>
+        <input asp-for="Manger" />
+    </div>
+    <button type="submit">Edit Department</button>
+</form>

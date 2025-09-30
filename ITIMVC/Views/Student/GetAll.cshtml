@@ -1,0 +1,41 @@
+﻿@model List<Student>
+<a href="/Student/Add" class="btn btn-primary mt-5">Add Student</a>
+<table class="table mt-5">
+    <thead>
+        <tr>
+            <th scope="col">SSN</th>
+            <th scope="col">Name</th>
+            <th scope="col">age</th>
+            <th scope="col">address</th>
+            <th scope="col">Image</th>
+            <th scope="col">DepartmentName</th>
+            <th scope="col">Actions</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var student in Model)
+        {
+            <tr>
+                <th scope="row">@student.SSN</th>
+                <td>@student?.Name</td>
+                <td>@student?.Age</td>
+                <td>@student?.Address</td>
+                <td>
+                    <img src="@student?.Image" alt="@student?.Name" />
+                </td>
+                <td>@(student?.Department?.Name ?? "No Department")</td>
+                <td>
+                    <a class="btn btn-outline-warning" asp-action="Edit" asp-controller="Student" asp-route-id="@student?.SSN">Edit</a>
+                    <a class="btn btn-outline-danger" asp-action="ConfirmDelete" asp-controller="Student" asp-route-id="@student?.SSN">Delete</a>
+                    <a class="btn btn-outline-info" asp-action="GetOne" asp-controller="Student" asp-route-id="@student?.SSN">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<style>
+    img{
+        width: 100px;
+    }
+</style>

@@ -1,0 +1,31 @@
+﻿@model Student
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input type="text" class="form-control" asp-for="Name" required>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label">Age</label>
+        <input type="number" class="form-control" asp-for="Age" required>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label">Address</label>
+        <input type="text" class="form-control" asp-for="Address">
+    </div>
+    <div class="mb-3">
+        <label asp-for="Image" class="form-label">Image URL</label>
+        <input type="text" class="form-control" asp-for="Image">
+    </div>
+    @* <div class="mb-3">
+        <label asp-for="DepartmentId" class="form-label">Department ID</label>
+        <input type="number" class="form-control" asp-for="DepartmentId">
+    </div> *@
+    <select asp-for="DepartmentId" class="form-select">
+        <option value="">Select Department</option>
+        @foreach (var dept in ViewBag.Departments as List<Department>)
+        {
+            <option value="@dept.Id">@dept.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

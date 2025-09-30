@@ -1,0 +1,12 @@
+﻿@model ITIMVC.Models.Department
+<form asp-action="Create" method="post">
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label asp-for="Manger"></label>
+        <input asp-for="Manger" />
+    </div>
+    <button type="submit">Add Department</button>
+</form>
