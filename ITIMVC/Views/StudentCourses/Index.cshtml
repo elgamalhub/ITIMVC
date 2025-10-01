@@ -1,0 +1,30 @@
+﻿@model IEnumerable<ITIMVC.Models.StudentCourse>
+
+<h2>Enrollments</h2>
+<a asp-action="Create" class="btn btn-success mb-3">+ Enroll Student</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Grade</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Student?.Name</td>
+                <td>@e.Course?.Name</td>
+                <td>@e.Grade</td>
+                <td>
+                    <a asp-action="Edit" asp-route-studentSSN="@e.StudentSSN" asp-route-courseNum="@e.CourseNum">Edit</a> |
+                    <a asp-action="Details" asp-route-studentSSN="@e.StudentSSN" asp-route-courseNum="@e.CourseNum">Details</a> |
+                    <a asp-action="Delete" asp-route-studentSSN="@e.StudentSSN" asp-route-courseNum="@e.CourseNum">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -97,6 +97,18 @@
                                 <p>Instructors</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a asp-Action="Index" asp-Controller="Courses">
+                                <i class="fas fa-layer-group"></i>
+                                <p>Courses</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-Action="Index" asp-Controller="StudentCourses">
+                                <i class="fas fa-layer-group"></i>
+                                <p>Student Courses</p>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -500,5 +512,6 @@
 
     <!-- Kaiadmin JS -->
     <script src="/assets/js/kaiadmin.min.js"></script>
+    @RenderSection("Scripts",false)
 </body>
 </html>

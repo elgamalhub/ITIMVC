@@ -14,7 +14,11 @@ namespace ITIMVC.Controllers
         }
         public IActionResult GetOne(int id)
         {
-            var student = _context.Students.Find(id);
+           var student = _context.Students
+                    .Include(s => s.Department) 
+                    .Include(s => s.StudentCourses)
+                        .ThenInclude(sc => sc.Course) 
+                    .FirstOrDefault(s => s.SSN == id); 
             if (student is null)
                 return NotFound();
             return View(student);

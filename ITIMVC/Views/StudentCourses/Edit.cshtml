@@ -1,0 +1,16 @@
+﻿@model ITIMVC.Models.StudentCourse
+
+<h2>Edit Enrollment</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="StudentSSN" />
+    <input type="hidden" asp-for="CourseNum" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <partial name="_InputsForAddAndEditPV" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

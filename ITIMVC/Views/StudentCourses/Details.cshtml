@@ -1,0 +1,19 @@
+﻿@model ITIMVC.Models.StudentCourse
+
+<h2>Enrollment Details</h2>
+
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-2">Student</dt>
+        <dd class="col-sm-10">@Model.Student?.Name</dd>
+
+        <dt class="col-sm-2">Course</dt>
+        <dd class="col-sm-10">@Model.Course?.Name</dd>
+
+        <dt class="col-sm-2">Grade</dt>
+        <dd class="col-sm-10">@Model.Grade</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-studentSSN="@Model.StudentSSN" asp-route-courseNum="@Model.CourseNum" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

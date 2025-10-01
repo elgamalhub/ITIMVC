@@ -1,0 +1,12 @@
+﻿@model Department
+<div>
+    <label asp-for="Name" class="form-control"></label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div>
+    <label asp-for="Manger" class="form-control"></label>
+    <input asp-for="Manger" />
+    <span asp-validation-for="Manger" class="text-danger"></span>
+</div>
+<button type="submit">Add Department</button>

@@ -29,6 +29,12 @@ namespace ITIMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Num"));
 
+                    b.Property<int>("Degree")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinDegree")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

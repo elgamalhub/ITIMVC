@@ -1,0 +1,28 @@
+﻿@model Student
+@{
+    var dept = new SelectList(ViewBag.Departments, "Id", "Name");
+}
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Name</label>
+    <input type="text" class="form-control" asp-for="Name" required>
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Age" class="form-label">Age</label>
+    <input type="number" class="form-control" asp-for="Age" required>
+    <span asp-validation-for="Age" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Address" class="form-label">Address</label>
+    <input type="text" class="form-control" asp-for="Address">
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Image" class="form-label">Image URL</label>
+    <input type="text" class="form-control" asp-for="Image">
+    <span asp-validation-for="Image" class="text-danger"></span>
+</div>
+<select asp-for="DepartmentId" asp-items="@dept" class="form-select">
+    <option value="">Select Department</option>
+</select>
+<button type="submit" class="btn btn-primary">Submit</button>
