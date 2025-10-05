@@ -1,4 +1,5 @@
-﻿using ITIMVC.Models;
+﻿using ITIMVC.Filters;
+using ITIMVC.Models;
 using ITIMVC.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -40,9 +41,16 @@ namespace ITIMVC.Controllers
                 return NotFound();
             return View(department);
         }
+        [HttpGet]
         public IActionResult Add()
         {
             return View();
+        }
+        [HttpPost]
+        [ValidateDepartmentLocation]
+        public IActionResult AddV2(Department department)
+        {
+            return Ok($"✅ Department {department.Name} added successfully at {department.Location}");
         }
         [HttpPost]
         public IActionResult Create(Department department)

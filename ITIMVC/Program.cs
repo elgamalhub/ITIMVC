@@ -1,3 +1,5 @@
+using ITIMVC.Filters;
+
 namespace ITIMVC
 {
     public class Program
@@ -7,7 +9,9 @@ namespace ITIMVC
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews( options => 
+                options.Filters.Add<ExceptionHandleFilter>()
+            );
 
             var app = builder.Build();
 

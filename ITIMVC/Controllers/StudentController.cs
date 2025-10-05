@@ -1,4 +1,5 @@
-﻿using ITIMVC.Models;
+﻿using ITIMVC.Filters;
+using ITIMVC.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +13,7 @@ namespace ITIMVC.Controllers
             var students = _context.Students.Include(s=>s.Department).ToList();
             return View(students);
         }
+        [CheckUserFilter]
         public IActionResult GetOne(int id)
         {
            var student = _context.Students

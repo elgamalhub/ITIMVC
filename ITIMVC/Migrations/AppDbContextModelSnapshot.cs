@@ -56,6 +56,10 @@ namespace ITIMVC.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Manger")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
