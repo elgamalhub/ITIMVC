@@ -1,12 +1,17 @@
 ﻿@model Department
 <div>
-    <label asp-for="Name" class="form-control"></label>
-    <input asp-for="Name" />
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 <div>
-    <label asp-for="Manger" class="form-control"></label>
-    <input asp-for="Manger" />
+    <label asp-for="Manger" ></label>
+    <input asp-for="Manger" class="form-control" />
     <span asp-validation-for="Manger" class="text-danger"></span>
 </div>
-<button type="submit">Add Department</button>
+<div>
+    <label asp-for="Location"></label>
+    <input asp-for="Location" class="form-control" />
+    <span asp-validation-for="Location" class="text-danger"></span>
+</div>
+<button class="btn btn-primary" type="submit">Add Department</button>

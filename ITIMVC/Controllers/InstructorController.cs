@@ -1,4 +1,5 @@
-﻿using ITIMVC.Models;
+﻿using ITIMVC.IRepo;
+using ITIMVC.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,20 +7,28 @@ namespace ITIMVC.Controllers
 {
     public class InstructorController : Controller
     {
-        AppDbContext db = new AppDbContext();
+        //AppDbContext db = new AppDbContext();
+        private readonly IInstructorRepo _instructorRepo;
+        private readonly IDepartmentRepo _deptRepo;
+
+        public InstructorController(IInstructorRepo instructorRepo, IDepartmentRepo deptRepo)
+        {
+            _instructorRepo = instructorRepo;
+            _deptRepo = deptRepo;
+        }
         public IActionResult Index()
         {
-            var instructors = db.Instructors.Include(i=>i.Department).ToList();
+            var instructors = _instructorRepo.GetAll(i => i.Department); //db.Instructors.Include(i=>i.Department).ToList();
             return View(instructors);
         }
         public IActionResult GetOne(int id)
         {
-            var instructor = db.Instructors.Include(i=>i.Department).FirstOrDefault(i=>i.Ssn==id);
+            var instructor = _instructorRepo.Get(i => i.Ssn == id, i => i.Department); //db.Instructors.Include(i=>i.Department).FirstOrDefault(i=>i.Ssn==id);
             return View(instructor);
         }
         public IActionResult Add()
         {
-            ViewBag.Departments = db.Departments.ToList();
+            ViewBag.Departments = _deptRepo.GetAll(); //db.Departments.ToList();
             return View();
         }
         [HttpPost]
@@ -27,17 +36,19 @@ namespace ITIMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                db.Instructors.Add(instructor);
-                db.SaveChanges();
+                _instructorRepo.Add(instructor);
+                _instructorRepo.Save();
+                //db.Instructors.Add(instructor);
+                //db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.Departments = db.Departments.ToList();
+            ViewBag.Departments = _deptRepo.GetAll(); //db.Departments.ToList();
             return View(instructor);
         }
         public IActionResult Edit(int id)
         {
-            var instructor = db.Instructors.Include(i=>i.Department).FirstOrDefault(i=>i.Ssn==id);
-            ViewBag.Departments = db.Departments.ToList();
+            var instructor = _instructorRepo.Get(i => i.Ssn == id, i => i.Department); //db.Instructors.Include(i => i.Department).FirstOrDefault(i => i.Ssn == id);
+            ViewBag.Departments = _deptRepo.GetAll(); //db.Departments.ToList();
             return View(instructor);
         }
         [HttpPost]
@@ -45,25 +56,29 @@ namespace ITIMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                db.Instructors.Update(instructor);
-                db.SaveChanges();
+                _instructorRepo.Update(instructor);
+                _instructorRepo.Save();
+                //db.Instructors.Update(instructor);
+                //db.SaveChanges();
                 return RedirectToAction("Index");
             }
             return View(instructor);
         }
         public IActionResult ConfirmDelete(int id)
         {
-            var instructor = db.Instructors.Find(id);
+            var instructor = _instructorRepo.Get(i => i.Ssn == id); //db.Instructors.Find(id);
             return View(instructor);
         }
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var instructor = db.Instructors.Find(id);
+            var instructor = _instructorRepo.Get(i => i.Ssn == id); //db.Instructors.Find(id);
             if (instructor != null)
             {
-                db.Instructors.Remove(instructor);
-                db.SaveChanges();
+                _instructorRepo.Delete(instructor);
+                _instructorRepo.Save();
+                //db.Instructors.Remove(instructor);
+                //db.SaveChanges();
             }
             return RedirectToAction("Index");
         }

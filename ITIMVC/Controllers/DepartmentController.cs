@@ -1,5 +1,7 @@
 ﻿using ITIMVC.Filters;
+using ITIMVC.IRepo;
 using ITIMVC.Models;
+using ITIMVC.Repo;
 using ITIMVC.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,26 +10,33 @@ namespace ITIMVC.Controllers
 {
     public class DepartmentController : Controller
     {
-        AppDbContext db = new AppDbContext();
+        //AppDbContext db = new AppDbContext();
+        private readonly IDepartmentRepo _deptRepo;
+        public DepartmentController(IDepartmentRepo deptRepo)
+        {
+            _deptRepo = deptRepo;
+        }
         public IActionResult Index()
         {
-            var departmentsVm = db.Departments.Include(d => d.Students).Include(d => d.Instructors).Select(d => new DepartmentWithStudentAndInstructorVM
-            {
-                Id = d.Id,
-                Name = d.Name,
-                Manger = d.Manger,
-                StudentCount = d.Students.Count,
-                InstructorCount = d.Instructors.Count,
-                Students = d.Students.ToList(),
-                Instructors = d.Instructors.ToList(),
-                CustomMessage = "Welcome to the " + d.Name + " department"
-            }).ToList();
+            var departmentsVm = _deptRepo.GetAll(d=>d.Students, d => d.Instructors)//db.Departments.Include(d => d.Students).Include(d => d.Instructors)
+                                         .Select(d => new DepartmentWithStudentAndInstructorVM
+                                            {
+                                                Id = d.Id,
+                                                Name = d.Name,
+                                                Manger = d.Manger,
+                                                StudentCount = d.Students.Count,
+                                                InstructorCount = d.Instructors.Count,
+                                                Students = d.Students.ToList(),
+                                                Instructors = d.Instructors.ToList(),
+                                                CustomMessage = "Welcome to the " + d.Name + " department"
+                                            }).ToList();
 
             return View(departmentsVm);
         }
         public IActionResult Getone(int id)
         {
-            var department = db.Departments.Include(d => d.Students).Include(d => d.Instructors).Where(d => d.Id == id).Select(d => new DepartmentWithStudentAndInstructorVM
+            var d = _deptRepo.Get(d => d.Id == id, d => d.Students, d => d.Instructors);//db.Departments.Include(d => d.Students).Include(d => d.Instructors).Where(d => d.Id == id)
+            var department = new DepartmentWithStudentAndInstructorVM
             {
                 Name = d.Name,
                 Manger = d.Manger,
@@ -36,7 +45,7 @@ namespace ITIMVC.Controllers
                 Students = d.Students.ToList(),
                 Instructors = d.Instructors.ToList(),
                 CustomMessage = "Welcome to the " + d.Name + " department"
-            }).FirstOrDefault();
+            };
             if (department is null)
                 return NotFound();
             return View(department);
@@ -53,19 +62,22 @@ namespace ITIMVC.Controllers
             return Ok($"✅ Department {department.Name} added successfully at {department.Location}");
         }
         [HttpPost]
+        [ValidateDepartmentLocation]
         public IActionResult Create(Department department)
         {
             if (department is null)
                 return View();
             else if (string.IsNullOrEmpty(department.Name) || string.IsNullOrEmpty(department.Manger))
                 return View(department);
-            db.Departments.Add(department);
-            db.SaveChanges();
+            _deptRepo.Add(department);
+            _deptRepo.Save();
+            //db.Departments.Add(department);
+            //db.SaveChanges();
             return RedirectToAction("Index");
         }
         public IActionResult Edit(int id)
         {
-            var department = db.Departments.Find(id);
+            var department = _deptRepo.Get(d => d.Id == id); //db.Departments.Find(id);
             if (department is null)
                 return NotFound();
             return View(department);
@@ -77,14 +89,16 @@ namespace ITIMVC.Controllers
                 return View();
             else if (string.IsNullOrEmpty(department.Name) || string.IsNullOrEmpty(department.Manger))
                 return View(department);
-            db.Update(department);
-            db.SaveChanges();
+            _deptRepo.Update(department);
+            _deptRepo.Save();
+            //db.Update(department);
+            //db.SaveChanges();
             return RedirectToAction("Index");
         }
         [HttpGet]
         public IActionResult ConfirmDelete(int id)
         {
-            var department = db.Departments.Find(id);
+            var department = _deptRepo.Get(d => d.Id == id); // db.Departments.Find(id);
             if (department is null)
                 return NotFound();
             return View(department);
@@ -92,11 +106,13 @@ namespace ITIMVC.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var department = db.Departments.Find(id);
+            var department = _deptRepo.Get(d => d.Id == id); //db.Departments.Find(id);
             if (department is null)
                 return NotFound();
-            db.Departments.Remove(department);
-            db.SaveChanges();
+            _deptRepo.Delete(department);
+            _deptRepo.Save();
+            //db.Departments.Remove(department);
+            //db.SaveChanges();
             return RedirectToAction("Index");
         }
     }
