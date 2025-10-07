@@ -1,11 +1,13 @@
 ﻿using ITIMVC.Filters;
 using ITIMVC.IRepo;
 using ITIMVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITIMVC.Controllers
 {
+    [Authorize]
     public class StudentController : Controller
     {
         private readonly IStudentRepo _studentRepo;

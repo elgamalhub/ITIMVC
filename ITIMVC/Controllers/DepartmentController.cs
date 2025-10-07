@@ -3,11 +3,13 @@ using ITIMVC.IRepo;
 using ITIMVC.Models;
 using ITIMVC.Repo;
 using ITIMVC.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITIMVC.Controllers
 {
+    [Authorize]
     public class DepartmentController : Controller
     {
         //AppDbContext db = new AppDbContext();

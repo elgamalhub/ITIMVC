@@ -1,10 +1,12 @@
 ﻿using ITIMVC.IRepo;
 using ITIMVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITIMVC.Controllers
 {
+    [Authorize]
     public class InstructorController : Controller
     {
         //AppDbContext db = new AppDbContext();

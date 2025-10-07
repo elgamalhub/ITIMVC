@@ -2,6 +2,7 @@ using ITIMVC.Filters;
 using ITIMVC.IRepo;
 using ITIMVC.Models;
 using ITIMVC.Repo;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ITIMVC
@@ -19,6 +20,16 @@ namespace ITIMVC
             builder.Services.AddDbContext<AppDbContext>(
                 op => op.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
             );
+            // register Identity
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(
+                options => 
+                {
+                    options.Password.RequiredLength = 4;
+                    options.Password.RequireNonAlphanumeric = false;
+                    options.Password.RequireUppercase = false;
+                    options.Password.RequireLowercase = false;
+                    options.Password.RequireDigit = false;
+                }).AddEntityFrameworkStores<AppDbContext>();
             //register repos
             builder.Services.AddScoped<IStudentRepo, StudentRepo>();
             builder.Services.AddScoped<IInstructorRepo, InstructorRepo>();
@@ -33,7 +44,7 @@ namespace ITIMVC
                 app.UseExceptionHandler("/Home/Error");
             }
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
